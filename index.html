@@ -2,6 +2,148 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KSD ACADEMY</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f4f8;color:#17233b;padding-bottom:80px}
+header{background:linear-gradient(135deg,#123c8c,#1e88e5);color:#fff;text-align:center;padding:28px 16px}
+header h1{font-size:28px;letter-spacing:1px}
+header p{margin-top:6px;font-size:14px;opacity:.9}
+.wrap{padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h2{font-size:19px;margin-bottom:8px}
+.card p{font-size:14px;color:#555;line-height:1.5}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:12px;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#1565c0;color:#fff;font-size:16px;font-weight:bold;margin-top:8px}
+.btn2{background:#e3f2fd;color:#1565c0}
+#msg{margin-top:10px;font-size:14px;font-weight:bold}
+.opt{width:100%;text-align:left;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;background:#fff;font-size:16px}
+.right{background:#c8e6c9!important;border-color:#2e7d32}
+.wrong{background:#ffcdd2!important;border-color:#c62828}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course{background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.course b{font-size:20px;color:#123c8c}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>KSD ACADEMY</h1><p>UPSC • RPSC • SSC • REET</p></header>
+<div class="wrap">
+
+<div class="card" id="loginCard">
+<h2>🔐 Student Login</h2>
+<p>Pehli baar ho to <b>Naya Account Banao</b> dabao. Uske baad roz <b>Login</b> dabana hai.</p>
+<input id="name" placeholder="Apna naam">
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password (kam se kam 6 akshar)">
+<button class="btn" onclick="login()">Login Karo</button>
+<button class="btn btn2" onclick="signup()">Naya Account Banao</button>
+<div id="msg"></div>
+</div>
+
+<div class="card" id="userCard" style="display:none">
+<h2 id="welcome">🙏 Namaste</h2>
+<p id="userEmail"></p>
+<button class="btn btn2" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h2>📝 रोज़ के 3 प्रश्न</h2>
+<p id="qno"></p>
+<h3 id="ques" style="margin:10px 0"></h3>
+<div id="opts"></div>
+<p id="exp" style="margin-top:10px"></p>
+<button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">अगला प्रश्न →</button>
+</div>
+
+<div class="grid">
+<div class="course"><b>UPSC</b><p>Civil Services</p></div>
+<div class="course"><b>RPSC</b><p>Rajasthan Exams</p></div>
+<div class="course"><b>SSC</b><p>CGL • CHSL • GD</p></div>
+<div class="course"><b>REET</b><p>Teacher Exam</p></div>
+</div>
+<br>
+<div class="card"><h2>🏆 Leaderboard</h2><p>Login karne wale students ka score yahan aayega.</p></div>
+<div class="card"><h2>📰 Current Affairs</h2><p>Roz ki khabrein jald aa rahi hain.</p></div>
+</div>
+<nav><span>🏠<br>Home</span><span>📚<br>Course</span><span>📝<br>Test</span><span>📰<br>News</span><span>👤<br>Profile</span></nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyAh56zpybdPLojkNqKVaiDLLyJY-4mgyOc",
+authDomain:"ksd-academy.firebaseapp.com",
+projectId:"ksd-academy",
+storageBucket:"ksd-academy.firebasestorage.app",
+messagingSenderId:"616503081325",
+appId:"1:616503081325:web:a72c16ac2c211f54184264",
+measurementId:"G-Q3H09DSYJ0"
+});
+const auth=firebase.auth();
+const $=id=>document.getElementById(id);
+function show(t,c){$("msg").textContent=t;$("msg").style.color=c}
+function err(e){
+if(e.code=="auth/email-already-in-use")return "Ye email pehle se hai sir, Login dabao.";
+if(e.code=="auth/invalid-credential"||e.code=="auth/wrong-password")return "Email ya password galat hai.";
+if(e.code=="auth/weak-password")return "Password kam se kam 6 akshar ka rakho.";
+if(e.code=="auth/invalid-email")return "Email sahi likho.";
+return e.message;
+}
+function signup(){
+auth.createUserWithEmailAndPassword($("email").value.trim(),$("pass").value)
+.then(u=>u.user.updateProfile({displayName:$("name").value.trim()}))
+.then(()=>show("✅ Account ban gaya!","green"))
+.catch(e=>show("❌ "+err(e),"red"));
+}
+function login(){
+auth.signInWithEmailAndPassword($("email").value.trim(),$("pass").value)
+.then(()=>show("✅ Login ho gaya!","green"))
+.catch(e=>show("❌ "+err(e),"red"));
+}
+function logout(){auth.signOut()}
+auth.onAuthStateChanged(u=>{
+$("loginCard").style.display=u?"none":"block";
+$("userCard").style.display=u?"block":"none";
+if(u){$("welcome").textContent="🙏 Namaste, "+(u.displayName||"Student");$("userEmail").textContent=u.email}
+});
+
+const quiz=[
+{q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"संविधान 26 जनवरी 1950 को लागू हुआ।"},
+{q:"कोटा किस नदी के किनारे है?",o:["बनास","चंबल","लूणी","माही"],a:1,e:"कोटा चंबल नदी के किनारे है।"},
+{q:"गंगानगर किस फसल के लिए प्रसिद्ध है?",o:["चाय","कॉफी","कपास","रबर"],a:2,e:"गंगानगर कपास के लिए प्रसिद्ध है।"}
+];
+let i=0,score=0;
+function loadQ(){
+$("qno").textContent="प्रश्न "+(i+1)+" / "+quiz.length;
+$("ques").textContent=quiz[i].q;
+$("exp").textContent="";$("nextBtn").style.display="none";
+$("opts").innerHTML="";
+quiz[i].o.forEach((t,n)=>{
+let b=document.createElement("button");b.className="opt";b.textContent=t;
+b.onclick=()=>{
+[...$("opts").children].forEach(x=>x.disabled=true);
+if(n==quiz[i].a){b.classList.add("right");score++;$("exp").textContent="✅ सही जवाब! व्याख्या: "+quiz[i].e}
+else{b.classList.add("wrong");$("opts").children[quiz[i].a].classList.add("right");$("exp").textContent="❌ गलत। व्याख्या: "+quiz[i].e}
+$("nextBtn").style.display="block";
+$("nextBtn").textContent=i==quiz.length-1?"Result देखो 🏆":"अगला प्रश्न →";
+};
+$("opts").appendChild(b);
+});
+}
+function nextQ(){
+i++;
+if(i<quiz.length)loadQ();
+else{$("qno").textContent="";$("ques").textContent="🏆 आपका Score: "+score+" / "+quiz.length;$("opts").innerHTML="";$("exp").textContent="";$("nextBtn").style.display="none"}
+}
+loadQ();
+</script>
+</body>
+</html> html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KSD ACADEMY</title>
 <style>
