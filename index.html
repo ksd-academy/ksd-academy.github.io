@@ -143,15 +143,27 @@ $("board").innerHTML="<p>Leaderboard nahi khula: "+safe(e.message)+"</p>";
 }
 
 let saved=false;
+function todayText(){
+let d=new Date();
+return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
 function saveScore(){
 let u=auth.currentUser;
 if(!u){$("exp").textContent="⚠️ Score save karne ke liye pehle Login karo.";return}
 if(saved)return;
 saved=true;
 $("exp").textContent="Score save ho raha hai...";
+let today=todayText();
 let ref=db.collection("leaderboard").doc(u.uid);
+let already=false;
 db.runTransaction(t=>t.get(ref).then(d=>{
 let old=d.exists?d.data():{};
+let lastDay=old.lastPlayed||"";
+if(!lastDay&&old.updatedAt&&old.updatedAt.toDate){
+let x=old.updatedAt.toDate();
+lastDay=x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate();
+}
+if(lastDay==today){already=true;return}
 t.set(ref,{
 name:u.displayName||"Student",
 totalScore:(old.totalScore||0)+score,
@@ -159,10 +171,15 @@ bestScore:Math.max(old.bestScore||0,score),
 lastScore:score,
 lastTotal:quiz.length,
 tests:(old.tests||0)+1,
+lastPlayed:today,
 updatedAt:firebase.firestore.FieldValue.serverTimestamp()
 },{merge:true});
 }))
-.then(()=>{$("exp").textContent="✅ Score save ho gaya! Neeche Leaderboard dekho."})
+.then(()=>{
+$("exp").textContent=already
+?"ℹ️ Aaj ka score pehle hi jud chuka hai. Kal phir khelo!"
+:"✅ Score save ho gaya! Neeche Leaderboard dekho.";
+})
 .catch(e=>{saved=false;$("exp").textContent="❌ Score save nahi hua: "+e.message});
 }
 
