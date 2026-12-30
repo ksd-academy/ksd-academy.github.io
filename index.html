@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSD ACADEMY</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f4f8;color:#17233b;padding-bottom:80px}
+header{background:linear-gradient(135deg,#0b2a6b,#1450c8);color:#fff;padding:22px 18px;border-radius:0 0 24px 24px}
+header h1{font-size:28px;letter-spacing:1px}
+header p{margin-top:6px;font-size:14px;opacity:.92}
+.wrap{padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.card h2{font-size:19px;margin-bottom:8px;color:#0b2a6b}
+.card p{font-size:14px;line-height:1.6;color:#444}
+.badge{display:inline-block;background:#fff3cd;color:#8a6100;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course{background:#eef3ff;border:2px solid #d6e2ff;border-radius:16px;padding:16px;text-align:center;font-weight:bold;color:#0b2a6b}
+.course span{display:block;font-size:12px;font-weight:normal;color:#555;margin-top:5px}
+.opt{display:block;width:100%;text-align:left;background:#f7f9ff;border:2px solid #dbe5ff;border-radius:12px;padding:13px;margin-top:10px;font-size:15px}
+.right{background:#e6f7e9!important;border-color:#2e9e4f!important}
+.wrong{background:#fdecec!important;border-color:#d64545!important}
+#result{margin-top:14px;font-weight:bold;line-height:1.7}
+.btn{display:block;width:100%;background:#1450c8;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:bold;margin-top:14px}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee;font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:12px 4px;box-shadow:0 -3px 14px rgba(0,0,0,.12);font-size:12px;font-weight:bold;color:#0b2a6b}
+</style>
+</head>
+<body>
+<header>
+<h1>KSD ACADEMY</h1>
+<p>आपका अपना Selection वाला साथी | Hindi Medium</p>
+</header>
+<div class="wrap">
+<div class="card">
+<span class="badge">⭐ KSD SPECIAL</span>
+<h2>रोज़ के 3 कथन-निष्कर्ष प्रश्न</h2>
+<p>NCERT + Standard Books से, गहन व्याख्या के साथ। यही KSD ACADEMY की पहचान है।</p>
+</div>
+<div class="card">
+<h2>📚 Course / Batch</h2>
+<div class="grid">
+<div class="course">UPSC<span>IAS / IPS Foundation</span></div>
+<div class="course">RPSC<span>RAS Special</span></div>
+<div class="course">SSC<span>GD / CGL / CHSL</span></div>
+<div class="course">REET<span>Rajasthan Special</span></div>
+</div>
+</div>
+<div class="card">
+<h2>📝 Daily Quiz</h2>
+<p id="q"></p>
+<div id="opts"></div>
+<div id="result"></div>
+<button class="btn" id="nextBtn" onclick="nextQ()" style="display:none">अगला प्रश्न →</button>
+</div>
+<div class="card">
+<h2>🏆 Leaderboard</h2>
+<div class="row"><span>🥇 पहला स्थान</span><b>जल्द आएगा</b></div>
+<div class="row"><span>🥈 दूसरा स्थान</span><b>जल्द आएगा</b></div>
+<div class="row"><span>🥉 तीसरा स्थान</span><b>जल्द आएगा</b></div>
+</div>
+<div class="card">
+<h2>📰 Current Affairs</h2>
+<p>रोज़ के Current Affairs और Rajasthan GK यहाँ आएंगे।</p>
+</div>
+</div>
+<nav><span>🏠 Home</span><span>📚 Course</span><span>📝 Test</span><span>📰 News</span><span>👤 Profile</span></nav>
+<script>
+const quiz=[
+{q:"प्रश्न 1: भारत का संविधान कब लागू हुआ था?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"व्याख्या: संविधान 26 नवंबर 1949 को अपनाया गया और 26 जनवरी 1950 को लागू हुआ।"},
+{q:"प्रश्न 2: राजस्थान की सबसे लंबी नदी कौन-सी है?",o:["लूनी","बनास","चंबल","माही"],a:2,e:"व्याख्या: चंबल राजस्थान में बहने वाली सबसे लंबी नदी है।"},
+{q:"प्रश्न 3: काली मिट्टी किस फसल के लिए सबसे अच्छी मानी जाती है?",o:["धान","कपास","गेहूँ","चाय"],a:1,e:"व्याख्या: काली मिट्टी को कपास वाली मिट्टी भी कहते हैं।"}
+];
+let i=0,score=0;
+function showQ(){
+document.getElementById("q").innerText=quiz[i].q;
+document.getElementById("result").innerText="";
+document.getElementById("nextBtn").style.display="none";
+let h="";
+quiz[i].o.forEach(function(t,n){h+='<button class="opt" onclick="check('+n+',this)">'+t+'</button>'});
+document.getElementById("opts").innerHTML=h;
+}
+function check(n,btn){
+let all=document.querySelectorAll(".opt");
+all.forEach(function(b){b.disabled=true});
+all[quiz[i].a].classList.add("right");
+if(n===quiz[i].a){score++;document.getElementById("result").innerText="✅ सही जवाब!\n"+quiz[i].e}
+else{btn.classList.add("wrong");document.getElementById("result").innerText="❌ गलत जवाब।\n"+quiz[i].e}
+let nb=document.getElementById("nextBtn");
+nb.style.display="block";
+nb.innerText=(i===quiz.length-1)?"Result देखो 🏆":"अगला प्रश्न →";
+}
+function nextQ(){
+i++;
+if(i<quiz.length){showQ()}
+else{
+document.getElementById("q").innerText="Quiz पूरा हुआ!";
+document.getElementById("opts").innerHTML="";
+document.getElementById("result").innerText="आपका Score: "+score+" / "+quiz.length;
+let nb=document.getElementById("nextBtn");
+nb.innerText="फिर से खेलो 🔄";
+nb.onclick=function(){i=0;score=0;nb.onclick=nextQ;showQ()};
+}
+}
+showQ();
+</script>
+</body>
+</html>
