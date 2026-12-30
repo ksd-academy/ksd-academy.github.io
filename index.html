@@ -224,4 +224,7 @@ $("testList").innerHTML=pubTests.map((t,n)=>'<div class="test"><b>'+safe(t.title
 '<span class="badge">'+safe(t.subject)+'</span><span class="badge">'+(t.questions?t.questions.length:0)+' prashn</span>'+
 '<span class="badge">⏱️ '+(t.duration||10)+' minute</span><span class="badge">Negative: '+(t.negative||0)+'</span>'+
 '<button class="btn" onclick="startTest('+n+')">▶️ Test Shuru Karo</button></div>').join("");
-}).catch(e=>$("testList").innerHTML="<p>Tests nahi khul
+}).catch(e=>$("testList").innerHTML="<p>Tests nahi khule.</p>";});}
+</script>
+</body>
+</html>
