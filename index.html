@@ -1,260 +1,227 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="hi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KSD ACADEMY</title>
-<link rel="icon" href="image%20(4).jpg">
-<link rel="apple-touch-icon" href="image%20(4).jpg">
+<link rel="icon" href="image%20(4).jpg"><link rel="apple-touch-icon" href="image%20(4).jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f4f8;color:#17233b;padding-bottom:80px}
-header{background:linear-gradient(135deg,#123c8c,#1e88e5);color:#fff;text-align:center;padding:24px 16px}
-header img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ffd54f}
-header h1{font-size:28px;letter-spacing:1px;margin-top:10px}
-header p{margin-top:6px;font-size:14px;opacity:.9}
-.wrap{padding:16px}
-.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.card h2{font-size:19px;margin-bottom:8px}
-.card p{font-size:14px;color:#555;line-height:1.5}
-input{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:12px;font-size:16px}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#1565c0;color:#fff;font-size:16px;font-weight:bold;margin-top:8px}
-.btn2{background:#e3f2fd;color:#1565c0}
-#msg{margin-top:10px;font-size:14px;font-weight:bold}
+body{background:#f2f4f8;color:#17233b;padding-bottom:85px}
+header{background:linear-gradient(135deg,#123c8c,#1e88e5);color:#fff;text-align:center;padding:22px 16px}
+header img{width:105px;height:105px;border-radius:50%;object-fit:cover;border:3px solid #ffd54f}
+header h1{font-size:28px;margin-top:9px}header p{margin-top:5px;font-size:14px;opacity:.92}
+.wrap{padding:15px}.card{background:#fff;border-radius:18px;padding:17px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h2{font-size:19px;margin-bottom:8px}.card p{font-size:14px;color:#555;line-height:1.55}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:12px;font-size:16px;background:#fff}
+textarea{min-height:220px;font-size:14px;line-height:1.5}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:#1565c0;color:#fff;font-size:16px;font-weight:bold;margin-top:8px}
+.btn2{background:#e3f2fd;color:#1565c0}.green{background:#2e7d32}.red{background:#c62828}.orange{background:#ef6c00}
+.half{display:flex;gap:9px}.half .btn{flex:1}
 .opt{width:100%;text-align:left;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;background:#fff;font-size:16px}
-.right{background:#c8e6c9!important;border-color:#2e7d32}
-.wrong{background:#ffcdd2!important;border-color:#c62828}
+.opt.sel{background:#bbdefb;border-color:#1565c0;font-weight:bold}
+.right{background:#c8e6c9!important;border-color:#2e7d32}.wrong{background:#ffcdd2!important;border-color:#c62828}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.course{background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.course{background:#fff;border-radius:18px;padding:17px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .course b{font-size:20px;color:#123c8c}
-.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee;font-size:15px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #eee;font-size:15px}
 .me{background:#fff8e1;border-radius:10px;padding-left:8px;padding-right:8px;font-weight:bold}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;font-size:13px}
-</style>
-</head>
-<body>
-<header>
-<img src="image%20(4).jpg" alt="KSD ACADEMY Logo">
-<h1>KSD ACADEMY</h1><p>UPSC • RPSC • SSC • REET</p>
-</header>
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;font-size:13px;z-index:5}
+nav span{text-align:center;cursor:pointer;padding:2px 8px}nav .act{color:#1565c0;font-weight:bold}
+.test{border:1px solid #e0e0e0;border-radius:14px;padding:14px;margin:10px 0}
+.badge{display:inline-block;background:#e3f2fd;color:#1565c0;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:bold;margin:3px 3px 3px 0}
+#timer{font-size:22px;font-weight:bold;color:#c62828;text-align:center}
+.pal{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.pal button{width:42px;height:42px;border-radius:50%;border:1px solid #bbb;background:#fff;font-weight:bold}
+.pal .done{background:#2e7d32;color:#fff}.pal .rev{background:#7b1fa2;color:#fff}.pal .cur{outline:3px solid #1565c0}
+.small{font-size:13px;color:#666}.msg{margin-top:9px;font-weight:bold;font-size:14px}
+.review{border-top:1px solid #eee;padding:12px 0}
+</style></head><body>
+<header><img src="image%20(4).jpg" alt="KSD ACADEMY Logo"><h1>KSD ACADEMY</h1><p>UPSC • RPSC • SSC • REET</p></header>
 <div class="wrap">
 
-<div class="card" id="loginCard">
-<h2>🔐 Student Login</h2>
+<section id="pageHome">
+<div class="card" id="loginCard"><h2>🔐 Student Login</h2>
 <p>Pehli baar ho to <b>Naya Account Banao</b> dabao. Uske baad roz <b>Login</b> dabana hai.</p>
-<input id="name" placeholder="Apna naam">
-<input id="email" type="email" placeholder="Email">
+<input id="name" placeholder="Apna naam"><input id="email" type="email" placeholder="Email">
 <input id="pass" type="password" placeholder="Password (kam se kam 6 akshar)">
 <button class="btn" onclick="login()">Login Karo</button>
-<button class="btn btn2" onclick="signup()">Naya Account Banao</button>
-<div id="msg"></div>
-</div>
+<button class="btn btn2" onclick="signup()">Naya Account Banao</button><div class="msg" id="msg"></div></div>
 
-<div class="card" id="userCard" style="display:none">
-<h2 id="welcome">🙏 Namaste</h2>
-<p id="userEmail"></p>
-<button class="btn btn2" onclick="logout()">Logout</button>
-</div>
+<div class="card" id="userCard" style="display:none"><h2 id="welcome">🙏 Namaste</h2><p id="userEmail"></p>
+<button class="btn btn2" onclick="logout()">Logout</button></div>
 
-<div class="card">
-<h2>📝 रोज़ के 3 प्रश्न</h2>
-<p id="qno"></p>
-<h3 id="ques" style="margin:10px 0"></h3>
-<div id="opts"></div>
-<p id="exp" style="margin-top:10px"></p>
-<button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">अगला प्रश्न →</button>
-</div>
+<div class="card" id="adminCard" style="display:none"><h2>👑 Admin Panel</h2>
+<p>Yahan se naya test banao. Pehle <b>Draft Save</b> karo, taiyaar ho to <b>Publish</b> dabao, tabhi students ko dikhega.</p>
+<input id="tTitle" placeholder="Test ka naam, jaise: Rajasthan GK Test 1">
+<input id="tSubject" placeholder="Subject, jaise: Rajasthan GK">
+<div class="half"><input id="tTime" type="number" placeholder="Samay (minute)" value="10">
+<input id="tNeg" type="number" step="0.01" placeholder="Negative marks" value="0.25"></div>
+<p class="small">Prashn is tarah likho. Har prashn ke baad <b>---</b> wali line zaroor do:<br>
+Q: Bharat ki rajdhani?<br>A: Jaipur<br>B: Delhi<br>C: Mumbai<br>D: Patna<br>Ans: B<br>Exp: Bharat ki rajdhani Delhi hai.<br>---</p>
+<textarea id="tQues" placeholder="Yahan prashn likho..."></textarea>
+<button class="btn" onclick="saveTest(false)">💾 Draft Save Karo</button>
+<button class="btn green" onclick="saveTest(true)">🚀 Publish Karo</button>
+<button class="btn btn2" onclick="clearForm()">Naya Test / Form Saaf Karo</button>
+<div class="msg" id="adminMsg"></div><h2 style="margin-top:18px">📚 Mere Tests</h2><div id="adminTests"><p>Load ho raha hai...</p></div></div>
+
+<div class="card"><h2>📝 रोज़ के 3 प्रश्न</h2><p id="qno"></p><h3 id="ques" style="margin:10px 0"></h3>
+<div id="opts"></div><p id="exp" style="margin-top:10px"></p>
+<button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">अगला प्रश्न →</button></div>
 
 <div class="grid">
-<div class="course"><b>UPSC</b><p>Civil Services</p></div>
-<div class="course"><b>RPSC</b><p>Rajasthan Exams</p></div>
-<div class="course"><b>SSC</b><p>CGL • CHSL • GD</p></div>
-<div class="course"><b>REET</b><p>Teacher Exam</p></div>
-</div>
-<br>
-<div class="card">
-<h2>🏆 Leaderboard</h2>
-<div id="board"><p>Login karne par yahan sabka score dikhega.</p></div>
-</div>
+<div class="course"><b>UPSC</b><p>Civil Services</p></div><div class="course"><b>RPSC</b><p>Rajasthan Exams</p></div>
+<div class="course"><b>SSC</b><p>CGL • CHSL • GD</p></div><div class="course"><b>REET</b><p>Teacher Exam</p></div></div><br>
+
+<div class="card"><h2>🏆 Leaderboard</h2><div id="board"><p>Login karne par yahan sabka score dikhega.</p></div></div>
 <div class="card"><h2>📰 Current Affairs</h2><p>Roz ki khabrein jald aa rahi hain.</p></div>
+</section>
+
+<section id="pageTests" style="display:none"><div class="card"><h2>📝 Mock Tests</h2>
+<p>Sir ke publish kiye hue tests yahan milenge. Timer chalega, isliye shaanti se baithkar shuru karo.</p>
+<div id="testList"><p>Tests load ho rahe hain...</p></div></div></section>
+
+<section id="pagePlay" style="display:none"><div class="card">
+<h2 id="playTitle"></h2><div id="timer"></div><p id="playInfo" style="text-align:center"></p>
+<div class="pal" id="palette"></div><h3 id="playQ" style="margin:12px 0"></h3><div id="playOpts"></div>
+<button class="btn orange" onclick="toggleReview()" id="reviewBtn">⭐ Review ke liye mark karo</button>
+<div class="half"><button class="btn btn2" onclick="moveQ(-1)">← Pichhla</button>
+<button class="btn btn2" onclick="moveQ(1)">Agla →</button></div>
+<button class="btn green" onclick="submitTest(false)">✅ Test Submit Karo</button>
+<button class="btn red" onclick="quitTest()">Test Chhodo</button></div></section>
+
+<section id="pageResult" style="display:none"><div class="card"><h2>🏆 Result</h2>
+<div id="resultBox"></div><div id="reviewBox"></div>
+<button class="btn" onclick="showPage('Tests')">Aur Tests Dekho</button>
+<button class="btn btn2" onclick="showPage('Home')">Home Jao</button></div></section>
+
 </div>
-<nav><span>🏠<br>Home</span><span>📚<br>Course</span><span>📝<br>Test</span><span>📰<br>News</span><span>👤<br>Profile</span></nav>
+<nav>
+<span id="navHome" class="act" onclick="showPage('Home')">🏠<br>Home</span>
+<span id="navTests" onclick="showPage('Tests')">📝<br>Tests</span>
+<span onclick="showPage('Home');window.scrollTo(0,document.body.scrollHeight)">🏆<br>Rank</span>
+<span onclick="showPage('Home');window.scrollTo(0,0)">👤<br>Profile</span></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-firebase.initializeApp({
-apiKey:"AIzaSyAh56zpybdPLojkNqKVaiDLLyJY-4mgyOc",
-authDomain:"ksd-academy.firebaseapp.com",
-projectId:"ksd-academy",
-storageBucket:"ksd-academy.firebasestorage.app",
-messagingSenderId:"616503081325",
-appId:"1:616503081325:web:a72c16ac2c211f54184264",
-measurementId:"G-Q3H09DSYJ0"
-});
-const auth=firebase.auth();
-const db=firebase.firestore();
-const $=id=>document.getElementById(id);
+firebase.initializeApp({apiKey:"AIzaSyAh56zpybdPLojkNqKVaiDLLyJY-4mgyOc",authDomain:"ksd-academy.firebaseapp.com",projectId:"ksd-academy",storageBucket:"ksd-academy.firebasestorage.app",messagingSenderId:"616503081325",appId:"1:616503081325:web:a72c16ac2c211f54184264",measurementId:"G-Q3H09DSYJ0"});
+const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
+const ADMIN="malidineshnirala@gmail.com";
+function safe(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function show(t,c){$("msg").textContent=t;$("msg").style.color=c}
-function err(e){
-if(e.code=="auth/email-already-in-use")return "Ye email pehle se hai sir, Login dabao.";
-if(e.code=="auth/invalid-credential"||e.code=="auth/wrong-password")return "Email ya password galat hai.";
-if(e.code=="auth/weak-password")return "Password kam se kam 6 akshar ka rakho.";
-if(e.code=="auth/invalid-email")return "Email sahi likho.";
-return e.message;
-}
-function signup(){
-auth.createUserWithEmailAndPassword($("email").value.trim(),$("pass").value)
-.then(u=>u.user.updateProfile({displayName:$("name").value.trim()}))
-.then(()=>show("✅ Account ban gaya!","green"))
-.catch(e=>show("❌ "+err(e),"red"));
-}
-function login(){
-auth.signInWithEmailAndPassword($("email").value.trim(),$("pass").value)
-.then(()=>show("✅ Login ho gaya!","green"))
-.catch(e=>show("❌ "+err(e),"red"));
-}
+function err(e){if(e.code=="auth/email-already-in-use")return"Ye email pehle se hai sir, Login dabao.";
+if(e.code=="auth/invalid-credential"||e.code=="auth/wrong-password")return"Email ya password galat hai.";
+if(e.code=="auth/weak-password")return"Password kam se kam 6 akshar ka rakho.";
+if(e.code=="auth/invalid-email")return"Email sahi likho.";return e.message}
+function signup(){auth.createUserWithEmailAndPassword($("email").value.trim(),$("pass").value)
+.then(u=>u.user.updateProfile({displayName:$("name").value.trim()})).then(()=>show("✅ Account ban gaya!","green"))
+.catch(e=>show("❌ "+err(e),"red"))}
+function login(){auth.signInWithEmailAndPassword($("email").value.trim(),$("pass").value)
+.then(()=>show("✅ Login ho gaya!","green")).catch(e=>show("❌ "+err(e),"red"))}
 function logout(){auth.signOut()}
-auth.onAuthStateChanged(u=>{
-$("loginCard").style.display=u?"none":"block";
+function showPage(p){["Home","Tests","Play","Result"].forEach(x=>$("page"+x).style.display=x==p?"block":"none");
+$("navHome").className=p=="Home"?"act":"";$("navTests").className=p=="Tests"?"act":"";window.scrollTo(0,0);
+if(p=="Tests")loadTests()}
+auth.onAuthStateChanged(u=>{$("loginCard").style.display=u?"none":"block";
 $("userCard").style.display=u?"block":"none";
-if(u){
-$("welcome").textContent="🙏 Namaste, "+(u.displayName||"Student");
-$("userEmail").textContent=u.email;
-loadBoard();
-}else{
-$("board").innerHTML="<p>Login karne par yahan sabka score dikhega.</p>";
-}
-});
-function safe(t){
-return String(t||"Student").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-function loadBoard(){
-db.collection("leaderboard").orderBy("totalScore","desc").limit(50)
-.onSnapshot(s=>{
+$("adminCard").style.display=u&&u.email==ADMIN?"block":"none";
+if(u){$("welcome").textContent="🙏 Namaste, "+(u.displayName||"Student");$("userEmail").textContent=u.email;
+loadBoard();if(u.email==ADMIN)loadAdminTests()}else $("board").innerHTML="<p>Login karne par yahan sabka score dikhega.</p>"});
+function loadBoard(){db.collection("leaderboard").orderBy("totalScore","desc").limit(50).onSnapshot(s=>{
 if(s.empty){$("board").innerHTML="<p>Abhi koi score nahi hai. Pehla quiz khelo!</p>";return}
-let h="",n=0;
-s.forEach(d=>{
-n++;
-let x=d.data();
-let me=auth.currentUser&&d.id==auth.currentUser.uid;
-h+='<div class="row'+(me?" me":"")+'"><span>'+n+". "+safe(x.name)+(me?" (Aap)":"")+'</span><b>'+(x.totalScore||0)+'</b></div>';
-});
-$("board").innerHTML=h;
-},e=>{
-$("board").innerHTML="<p>Leaderboard nahi khula: "+safe(e.message)+"</p>";
-});
-}
-let saved=false;
-function todayText(){
-let d=new Date();
-return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-}
-function saveScore(){
-let u=auth.currentUser;
-if(!u){$("exp").textContent="⚠️ Score save karne ke liye pehle Login karo.";return}
-if(saved)return;
-saved=true;
-$("exp").textContent="Score save ho raha hai...";
-let today=todayText();
-let ref=db.collection("leaderboard").doc(u.uid);
-let already=false;
-db.runTransaction(t=>t.get(ref).then(d=>{
-let old=d.exists?d.data():{};
-let lastDay=old.lastPlayed||"";
-if(!lastDay&&old.updatedAt&&old.updatedAt.toDate){
-let x=old.updatedAt.toDate();
-lastDay=x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate();
-}
-if(lastDay==today){already=true;return}
-t.set(ref,{
-name:u.displayName||"Student",
-totalScore:(old.totalScore||0)+score,
-bestScore:Math.max(old.bestScore||0,score),
-lastScore:score,
-lastTotal:quiz.length,
-tests:(old.tests||0)+1,
-lastPlayed:today,
-updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-},{merge:true});
-}))
-.then(()=>{
-$("exp").textContent=already
-?"ℹ️ Aaj ka score pehle hi jud chuka hai. Kal phir khelo!"
-:"✅ Score save ho gaya! Neeche Leaderboard dekho.";
-})
-.catch(e=>{saved=false;$("exp").textContent="❌ Score save nahi hua: "+e.message});
-}
+let h="",n=0;s.forEach(d=>{n++;let x=d.data(),me=auth.currentUser&&d.id==auth.currentUser.uid;
+h+='<div class="row'+(me?" me":"")+'"><span>'+n+". "+safe(x.name||"Student")+(me?" (Aap)":"")+'</span><b>'+(Math.round((x.totalScore||0)*100)/100)+'</b></div>'});
+$("board").innerHTML=h},e=>$("board").innerHTML="<p>Leaderboard nahi khula: "+safe(e.message)+"</p>")}
+
+/* Daily quiz */
 const sets=[
-[
-{q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"संविधान 26 जनवरी 1950 को लागू हुआ।"},
-{q:"कोटा किस नदी के किनारे है?",o:["बनास","चंबल","लूणी","माही"],a:1,e:"कोटा चंबल नदी के किनारे है।"},
-{q:"गंगानगर किस फसल के लिए प्रसिद्ध है?",o:["चाय","कॉफी","कपास","रबर"],a:2,e:"गंगानगर कपास के लिए प्रसिद्ध है।"}
-],
-[
-{q:"राजस्थान की राजधानी कौन सी है?",o:["जोधपुर","उदयपुर","जयपुर","अजमेर"],a:2,e:"राजस्थान की राजधानी जयपुर है।"},
-{q:"भारत की सबसे लंबी नदी कौन सी है?",o:["यमुना","गंगा","गोदावरी","ब्रह्मपुत्र"],a:1,e:"भारत की सबसे लंबी नदी गंगा है।"},
-{q:"भारत को आज़ादी कब मिली?",o:["26 जनवरी 1950","15 अगस्त 1947","2 अक्टूबर 1947","26 नवंबर 1949"],a:1,e:"भारत को 15 अगस्त 1947 को आज़ादी मिली।"}
-],
-[
-{q:"हवा महल किस शहर में है?",o:["जोधपुर","जयपुर","बीकानेर","अलवर"],a:1,e:"हवा महल जयपुर में है।"},
-{q:"ताज महल किस शहर में है?",o:["दिल्ली","लखनऊ","आगरा","जयपुर"],a:2,e:"ताज महल आगरा में है।"},
-{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2,e:"पानी का सूत्र H2O है।"}
-],
-[
-{q:"माउंट आबू किस पर्वत श्रृंखला में है?",o:["हिमालय","अरावली","विंध्य","सतपुड़ा"],a:1,e:"माउंट आबू अरावली में है।"},
-{q:"भारत का राष्ट्रीय पशु कौन सा है?",o:["शेर","हाथी","बंगाल बाघ","चीता"],a:2,e:"भारत का राष्ट्रीय पशु बंगाल बाघ है।"},
-{q:"दिल्ली का लाल किला किसने बनवाया?",o:["अकबर","शाहजहाँ","औरंगज़ेब","बाबर"],a:1,e:"लाल किला शाहजहाँ ने बनवाया।"}
-],
-[
-{q:"ब्रह्मा मंदिर कहाँ है?",o:["पुष्कर","अजमेर","नाथद्वारा","सालासर"],a:0,e:"ब्रह्मा मंदिर पुष्कर में है।"},
-{q:"सूरज के सबसे पास कौन सा ग्रह है?",o:["शुक्र","पृथ्वी","बुध","मंगल"],a:2,e:"सूरज के सबसे पास बुध है।"},
-{q:"भारत में नोट कौन जारी करता है?",o:["SBI","RBI","सरकार","SEBI"],a:1,e:"भारत में नोट RBI जारी करता है।"}
-],
-[
-{q:"चित्तौड़गढ़ का विजय स्तंभ किसने बनवाया?",o:["महाराणा प्रताप","राणा कुंभा","राणा सांगा","पृथ्वीराज"],a:1,e:"विजय स्तंभ राणा कुंभा ने बनवाया।"},
-{q:"भारत के पहले प्रधानमंत्री कौन थे?",o:["सरदार पटेल","जवाहरलाल नेहरू","लाल बहादुर शास्त्री","राजेंद्र प्रसाद"],a:1,e:"पहले प्रधानमंत्री जवाहरलाल नेहरू थे।"},
-{q:"राजस्थान का राज्य पशु कौन सा है?",o:["घोड़ा","ऊँट","हिरण","बाघ"],a:1,e:"राजस्थान का राज्य पशु ऊँट है।"}
-],
-[
-{q:"जैसलमेर को क्या कहते हैं?",o:["गुलाबी शहर","सुनहरा शहर","झीलों का शहर","नीला शहर"],a:1,e:"जैसलमेर सुनहरा शहर कहलाता है।"},
-{q:"थार मरुस्थल मुख्य रूप से कहाँ है?",o:["गुजरात","मध्य प्रदेश","राजस्थान","हरियाणा"],a:2,e:"थार मुख्य रूप से राजस्थान में है।"},
-{q:"भारत में मतदान की न्यूनतम उम्र कितनी है?",o:["16 साल","18 साल","21 साल","25 साल"],a:1,e:"मतदान की उम्र 18 साल है।"}
-]
-];
+[{q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"संविधान 26 जनवरी 1950 को लागू हुआ।"},{q:"कोटा किस नदी के किनारे है?",o:["बनास","चंबल","लूणी","माही"],a:1,e:"कोटा चंबल नदी के किनारे है।"},{q:"गंगानगर किस फसल के लिए प्रसिद्ध है?",o:["चाय","कॉफी","कपास","रबर"],a:2,e:"गंगानगर कपास के लिए प्रसिद्ध है।"}],
+[{q:"राजस्थान की राजधानी कौन सी है?",o:["जोधपुर","उदयपुर","जयपुर","अजमेर"],a:2,e:"राजस्थान की राजधानी जयपुर है।"},{q:"भारत की सबसे लंबी नदी कौन सी है?",o:["यमुना","गंगा","गोदावरी","ब्रह्मपुत्र"],a:1,e:"भारत की सबसे लंबी नदी गंगा है।"},{q:"भारत को आज़ादी कब मिली?",o:["26 जनवरी 1950","15 अगस्त 1947","2 अक्टूबर 1947","26 नवंबर 1949"],a:1,e:"भारत को 15 अगस्त 1947 को आज़ादी मिली।"}],
+[{q:"हवा महल किस शहर में है?",o:["जोधपुर","जयपुर","बीकानेर","अलवर"],a:1,e:"हवा महल जयपुर में है।"},{q:"ताज महल किस शहर में है?",o:["दिल्ली","लखनऊ","आगरा","जयपुर"],a:2,e:"ताज महल आगरा में है।"},{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2,e:"पानी का सूत्र H2O है।"}],
+[{q:"माउंट आबू किस पर्वत श्रृंखला में है?",o:["हिमालय","अरावली","विंध्य","सतपुड़ा"],a:1,e:"माउंट आबू अरावली में है।"},{q:"भारत का राष्ट्रीय पशु कौन सा है?",o:["शेर","हाथी","बंगाल बाघ","चीता"],a:2,e:"भारत का राष्ट्रीय पशु बंगाल बाघ है।"},{q:"दिल्ली का लाल किला किसने बनवाया?",o:["अकबर","शाहजहाँ","औरंगज़ेब","बाबर"],a:1,e:"लाल किला शाहजहाँ ने बनवाया।"}],
+[{q:"ब्रह्मा मंदिर कहाँ है?",o:["पुष्कर","अजमेर","नाथद्वारा","सालासर"],a:0,e:"ब्रह्मा मंदिर पुष्कर में है।"},{q:"सूरज के सबसे पास कौन सा ग्रह है?",o:["शुक्र","पृथ्वी","बुध","मंगल"],a:2,e:"सूरज के सबसे पास बुध है।"},{q:"भारत में नोट कौन जारी करता है?",o:["SBI","RBI","सरकार","SEBI"],a:1,e:"भारत में नोट RBI जारी करता है।"}],
+[{q:"चित्तौड़गढ़ का विजय स्तंभ किसने बनवाया?",o:["महाराणा प्रताप","राणा कुंभा","राणा सांगा","पृथ्वीराज"],a:1,e:"विजय स्तंभ राणा कुंभा ने बनवाया।"},{q:"भारत के पहले प्रधानमंत्री कौन थे?",o:["सरदार पटेल","जवाहरलाल नेहरू","लाल बहादुर शास्त्री","राजेंद्र प्रसाद"],a:1,e:"पहले प्रधानमंत्री जवाहरलाल नेहरू थे।"},{q:"राजस्थान का राज्य पशु कौन सा है?",o:["घोड़ा","ऊँट","हिरण","बाघ"],a:1,e:"राजस्थान का राज्य पशु ऊँट है।"}],
+[{q:"जैसलमेर को क्या कहते हैं?",o:["गुलाबी शहर","सुनहरा शहर","झीलों का शहर","नीला शहर"],a:1,e:"जैसलमेर सुनहरा शहर कहलाता है।"},{q:"थार मरुस्थल मुख्य रूप से कहाँ है?",o:["गुजरात","मध्य प्रदेश","राजस्थान","हरियाणा"],a:2,e:"थार मुख्य रूप से राजस्थान में है।"},{q:"भारत में मतदान की न्यूनतम उम्र कितनी है?",o:["16 साल","18 साल","21 साल","25 साल"],a:1,e:"मतदान की उम्र 18 साल है।"}]];
 let dayNo=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime()/86400000);
-const quiz=sets[dayNo%sets.length];
-let i=0,score=0;
-function loadQ(){
-$("qno").textContent="प्रश्न "+(i+1)+" / "+quiz.length;
-$("ques").textContent=quiz[i].q;
-$("exp").textContent="";$("nextBtn").style.display="none";
-$("opts").innerHTML="";
-quiz[i].o.forEach((t,n)=>{
-let b=document.createElement("button");b.className="opt";b.textContent=t;
-b.onclick=()=>{
-[...$("opts").children].forEach(x=>x.disabled=true);
+const quiz=sets[dayNo%sets.length];let i=0,score=0,saved=false;
+function todayText(){let d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function loadQ(){$("qno").textContent="प्रश्न "+(i+1)+" / "+quiz.length;$("ques").textContent=quiz[i].q;
+$("exp").textContent="";$("nextBtn").style.display="none";$("opts").innerHTML="";
+quiz[i].o.forEach((t,n)=>{let b=document.createElement("button");b.className="opt";b.textContent=t;
+b.onclick=()=>{[...$("opts").children].forEach(x=>x.disabled=true);
 if(n==quiz[i].a){b.classList.add("right");score++;$("exp").textContent="✅ सही जवाब! व्याख्या: "+quiz[i].e}
 else{b.classList.add("wrong");$("opts").children[quiz[i].a].classList.add("right");$("exp").textContent="❌ गलत। व्याख्या: "+quiz[i].e}
-$("nextBtn").style.display="block";
-$("nextBtn").textContent=i==quiz.length-1?"Result देखो 🏆":"अगला प्रश्न →";
-};
-$("opts").appendChild(b);
-});
-}
-function nextQ(){
-i++;
-if(i<quiz.length)loadQ();
-else{
-$("qno").textContent="";
-$("ques").textContent="🏆 आपका Score: "+score+" / "+quiz.length;
-$("opts").innerHTML="";
-$("nextBtn").style.display="none";
-saveScore();
-}
-}
+$("nextBtn").style.display="block";$("nextBtn").textContent=i==quiz.length-1?"Result देखो 🏆":"अगला प्रश्न →"};
+$("opts").appendChild(b)})}
+function nextQ(){i++;if(i<quiz.length)loadQ();else{$("qno").textContent="";
+$("ques").textContent="🏆 आपका Score: "+score+" / "+quiz.length;$("opts").innerHTML="";
+$("nextBtn").style.display="none";saveDaily()}}
+function saveDaily(){let u=auth.currentUser;
+if(!u){$("exp").textContent="⚠️ Score save karne ke liye pehle Login karo.";return}
+if(saved)return;saved=true;$("exp").textContent="Score save ho raha hai...";
+let today=todayText(),ref=db.collection("leaderboard").doc(u.uid),already=false;
+db.runTransaction(t=>t.get(ref).then(d=>{let old=d.exists?d.data():{},last=old.lastPlayed||"";
+if(last==today){already=true;return}
+t.set(ref,{name:u.displayName||"Student",totalScore:(old.totalScore||0)+score,
+bestScore:Math.max(old.bestScore||0,score),lastScore:score,lastTotal:quiz.length,
+tests:(old.tests||0)+1,lastPlayed:today,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}))
+.then(()=>$("exp").textContent=already?"ℹ️ Aaj ka score pehle hi jud chuka hai. Kal phir khelo!":"✅ Score save ho gaya! Neeche Leaderboard dekho.")
+.catch(e=>{saved=false;$("exp").textContent="❌ Score save nahi hua: "+e.message})}
 loadQ();
-</script>
-</body>
-</html>
+
+/* Admin */
+let editingId=null,allTests=[];
+function parseQues(text){let blocks=text.split(/^\s*---\s*$/m).map(x=>x.trim()).filter(Boolean),out=[];
+for(let b of blocks){let q="",o=["","","",""],a=-1,exp="";
+b.split(/\n/).forEach(line=>{let m=line.match(/^\s*(Q|A|B|C|D|Ans|Exp)\s*:\s*(.*)$/i);if(!m)return;
+let k=m[1].toLowerCase(),v=m[2].trim();
+if(k=="q")q=v;else if(k=="ans")a="abcd".indexOf(v.toLowerCase().charAt(0));
+else if(k=="exp")exp=v;else o["abcd".indexOf(k)]=v});
+if(!q||o.some(x=>!x)||a<0)throw new Error("Ek prashn adhoora hai. Q, A, B, C, D, Ans sab check karo.");
+out.push({q:q,o:o,a:a,e:exp})}return out}
+function quesToText(qs){return qs.map(x=>"Q: "+x.q+"\nA: "+x.o[0]+"\nB: "+x.o[1]+"\nC: "+x.o[2]+"\nD: "+x.o[3]+"\nAns: "+"ABCD"[x.a]+"\nExp: "+(x.e||"")).join("\n---\n")}
+function adminShow(t,c){$("adminMsg").textContent=t;$("adminMsg").style.color=c}
+function clearForm(){editingId=null;$("tTitle").value="";$("tSubject").value="";$("tTime").value=10;$("tNeg").value=0.25;$("tQues").value="";adminShow("","black")}
+function saveTest(pub){try{let title=$("tTitle").value.trim();if(!title)throw new Error("Test ka naam likho sir.");
+let qs=parseQues($("tQues").value);if(!qs.length)throw new Error("Kam se kam 1 prashn likho sir.");
+let data={title:title,subject:$("tSubject").value.trim()||"General",duration:Math.max(1,Number($("tTime").value)||10),
+negative:Math.max(0,Number($("tNeg").value)||0),questions:qs,published:pub,
+updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+adminShow("Save ho raha hai...","#1565c0");
+let p=editingId?db.collection("tests").doc(editingId).update(data)
+:db.collection("tests").add(Object.assign({createdAt:firebase.firestore.FieldValue.serverTimestamp()},data));
+p.then(()=>{adminShow(pub?"✅ Test Publish ho gaya! Students ko dikhega.":"✅ Draft save ho gaya. Students ko abhi nahi dikhega.","green");
+clearForm();loadAdminTests()}).catch(e=>adminShow("❌ Save nahi hua: "+e.message,"red"));
+}catch(e){adminShow("❌ "+e.message,"red")}}
+function loadAdminTests(){db.collection("tests").get().then(s=>{allTests=[];
+s.forEach(d=>allTests.push(Object.assign({id:d.id},d.data())));
+allTests.sort((a,b)=>String(b.title).localeCompare(String(a.title)));
+if(!allTests.length){$("adminTests").innerHTML="<p>Abhi koi test nahi hai.</p>";return}
+$("adminTests").innerHTML=allTests.map((t,n)=>'<div class="test"><b>'+safe(t.title)+'</b><br>'+
+'<span class="badge">'+safe(t.subject)+'</span><span class="badge">'+(t.questions?t.questions.length:0)+' prashn</span>'+
+'<span class="badge">'+(t.duration||10)+' minute</span><span class="badge">'+(t.published?"✅ Published":"📝 Draft")+'</span>'+
+'<div class="half"><button class="btn btn2" onclick="editTest('+n+')">✏️ Badlo</button>'+
+'<button class="btn '+(t.published?"orange":"green")+'" onclick="togglePub('+n+')">'+(t.published?"Chhupao":"Publish")+'</button></div>'+
+'<button class="btn red" onclick="deleteTest('+n+')">🗑️ Delete Karo</button></div>').join("");
+}).catch(e=>$("adminTests").innerHTML="<p>Tests nahi khule: "+safe(e.message)+"</p>")}
+function editTest(n){let t=allTests[n];editingId=t.id;$("tTitle").value=t.title||"";$("tSubject").value=t.subject||"";
+$("tTime").value=t.duration||10;$("tNeg").value=t.negative||0;$("tQues").value=quesToText(t.questions||[]);
+adminShow("✏️ Upar test khul gaya hai, badalkar Draft ya Publish dabao.","#1565c0");window.scrollTo(0,0)}
+function togglePub(n){let t=allTests[n];db.collection("tests").doc(t.id).update({published:!t.published})
+.then(()=>{adminShow(t.published?"Test chhupa diya.":"✅ Test Publish ho gaya!","green");loadAdminTests()})
+.catch(e=>adminShow("❌ "+e.message,"red"))}
+function deleteTest(n){let t=allTests[n];if(!confirm("Pakka delete karna hai?\n"+t.title))return;
+db.collection("tests").doc(t.id).delete().then(()=>{adminShow("Test delete ho gaya.","green");loadAdminTests()})
+.catch(e=>adminShow("❌ "+e.message,"red"))}
+
+/* Student tests */
+let pubTests=[],curTest=null,answers=[],review=[],curQ=0,timerId=null,leftSec=0,submitted=false;
+function loadTests(){$("testList").innerHTML="<p>Tests load ho rahe hain...</p>";
+db.collection("tests").where("published","==",true).get().then(s=>{pubTests=[];
+s.forEach(d=>pubTests.push(Object.assign({id:d.id},d.data())));
+if(!pubTests.length){$("testList").innerHTML="<p>Abhi koi test publish nahi hua hai. Thodi der baad dekho.</p>";return}
+$("testList").innerHTML=pubTests.map((t,n)=>'<div class="test"><b>'+safe(t.title)+'</b><br>'+
+'<span class="badge">'+safe(t.subject)+'</span><span class="badge">'+(t.questions?t.questions.length:0)+' prashn</span>'+
+'<span class="badge">⏱️ '+(t.duration||10)+' minute</span><span class="badge">Negative: '+(t.negative||0)+'</span>'+
+'<button class="btn" onclick="startTest('+n+')">▶️ Test Shuru Karo</button></div>').join("");
+}).catch(e=>$("testList").innerHTML="<p>Tests nahi khul
