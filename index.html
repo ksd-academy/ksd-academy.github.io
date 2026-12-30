@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KSD ACADEMY</title>
+<link rel="icon" href="image%20(4).jpg">
+<link rel="apple-touch-icon" href="image%20(4).jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f4f8;color:#17233b;padding-bottom:80px}
-header{background:linear-gradient(135deg,#123c8c,#1e88e5);color:#fff;text-align:center;padding:28px 16px}
-header h1{font-size:28px;letter-spacing:1px}
+header{background:linear-gradient(135deg,#123c8c,#1e88e5);color:#fff;text-align:center;padding:24px 16px}
+header img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ffd54f}
+header h1{font-size:28px;letter-spacing:1px;margin-top:10px}
 header p{margin-top:6px;font-size:14px;opacity:.9}
 .wrap{padding:16px}
 .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
@@ -30,7 +33,10 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-
 </style>
 </head>
 <body>
-<header><h1>KSD ACADEMY</h1><p>UPSC • RPSC • SSC • REET</p></header>
+<header>
+<img src="image%20(4).jpg" alt="KSD ACADEMY Logo">
+<h1>KSD ACADEMY</h1><p>UPSC • RPSC • SSC • REET</p>
+</header>
 <div class="wrap">
 
 <div class="card" id="loginCard">
@@ -121,7 +127,6 @@ loadBoard();
 $("board").innerHTML="<p>Login karne par yahan sabka score dikhega.</p>";
 }
 });
-
 function safe(t){
 return String(t||"Student").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
@@ -141,7 +146,6 @@ $("board").innerHTML=h;
 $("board").innerHTML="<p>Leaderboard nahi khula: "+safe(e.message)+"</p>";
 });
 }
-
 let saved=false;
 function todayText(){
 let d=new Date();
@@ -182,12 +186,45 @@ $("exp").textContent=already
 })
 .catch(e=>{saved=false;$("exp").textContent="❌ Score save nahi hua: "+e.message});
 }
-
-const quiz=[
+const sets=[
+[
 {q:"भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"संविधान 26 जनवरी 1950 को लागू हुआ।"},
 {q:"कोटा किस नदी के किनारे है?",o:["बनास","चंबल","लूणी","माही"],a:1,e:"कोटा चंबल नदी के किनारे है।"},
 {q:"गंगानगर किस फसल के लिए प्रसिद्ध है?",o:["चाय","कॉफी","कपास","रबर"],a:2,e:"गंगानगर कपास के लिए प्रसिद्ध है।"}
+],
+[
+{q:"राजस्थान की राजधानी कौन सी है?",o:["जोधपुर","उदयपुर","जयपुर","अजमेर"],a:2,e:"राजस्थान की राजधानी जयपुर है।"},
+{q:"भारत की सबसे लंबी नदी कौन सी है?",o:["यमुना","गंगा","गोदावरी","ब्रह्मपुत्र"],a:1,e:"भारत की सबसे लंबी नदी गंगा है।"},
+{q:"भारत को आज़ादी कब मिली?",o:["26 जनवरी 1950","15 अगस्त 1947","2 अक्टूबर 1947","26 नवंबर 1949"],a:1,e:"भारत को 15 अगस्त 1947 को आज़ादी मिली।"}
+],
+[
+{q:"हवा महल किस शहर में है?",o:["जोधपुर","जयपुर","बीकानेर","अलवर"],a:1,e:"हवा महल जयपुर में है।"},
+{q:"ताज महल किस शहर में है?",o:["दिल्ली","लखनऊ","आगरा","जयपुर"],a:2,e:"ताज महल आगरा में है।"},
+{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2,e:"पानी का सूत्र H2O है।"}
+],
+[
+{q:"माउंट आबू किस पर्वत श्रृंखला में है?",o:["हिमालय","अरावली","विंध्य","सतपुड़ा"],a:1,e:"माउंट आबू अरावली में है।"},
+{q:"भारत का राष्ट्रीय पशु कौन सा है?",o:["शेर","हाथी","बंगाल बाघ","चीता"],a:2,e:"भारत का राष्ट्रीय पशु बंगाल बाघ है।"},
+{q:"दिल्ली का लाल किला किसने बनवाया?",o:["अकबर","शाहजहाँ","औरंगज़ेब","बाबर"],a:1,e:"लाल किला शाहजहाँ ने बनवाया।"}
+],
+[
+{q:"ब्रह्मा मंदिर कहाँ है?",o:["पुष्कर","अजमेर","नाथद्वारा","सालासर"],a:0,e:"ब्रह्मा मंदिर पुष्कर में है।"},
+{q:"सूरज के सबसे पास कौन सा ग्रह है?",o:["शुक्र","पृथ्वी","बुध","मंगल"],a:2,e:"सूरज के सबसे पास बुध है।"},
+{q:"भारत में नोट कौन जारी करता है?",o:["SBI","RBI","सरकार","SEBI"],a:1,e:"भारत में नोट RBI जारी करता है।"}
+],
+[
+{q:"चित्तौड़गढ़ का विजय स्तंभ किसने बनवाया?",o:["महाराणा प्रताप","राणा कुंभा","राणा सांगा","पृथ्वीराज"],a:1,e:"विजय स्तंभ राणा कुंभा ने बनवाया।"},
+{q:"भारत के पहले प्रधानमंत्री कौन थे?",o:["सरदार पटेल","जवाहरलाल नेहरू","लाल बहादुर शास्त्री","राजेंद्र प्रसाद"],a:1,e:"पहले प्रधानमंत्री जवाहरलाल नेहरू थे।"},
+{q:"राजस्थान का राज्य पशु कौन सा है?",o:["घोड़ा","ऊँट","हिरण","बाघ"],a:1,e:"राजस्थान का राज्य पशु ऊँट है।"}
+],
+[
+{q:"जैसलमेर को क्या कहते हैं?",o:["गुलाबी शहर","सुनहरा शहर","झीलों का शहर","नीला शहर"],a:1,e:"जैसलमेर सुनहरा शहर कहलाता है।"},
+{q:"थार मरुस्थल मुख्य रूप से कहाँ है?",o:["गुजरात","मध्य प्रदेश","राजस्थान","हरियाणा"],a:2,e:"थार मुख्य रूप से राजस्थान में है।"},
+{q:"भारत में मतदान की न्यूनतम उम्र कितनी है?",o:["16 साल","18 साल","21 साल","25 साल"],a:1,e:"मतदान की उम्र 18 साल है।"}
+]
 ];
+let dayNo=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime()/86400000);
+const quiz=sets[dayNo%sets.length];
 let i=0,score=0;
 function loadQ(){
 $("qno").textContent="प्रश्न "+(i+1)+" / "+quiz.length;
