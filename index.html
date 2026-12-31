@@ -6,17 +6,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff8e7;color:#0b2456}
-.top{background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0001}
+.top{background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
 .logo{font-size:21px;font-weight:900;line-height:1}.logo small{font-size:10px;color:#b8860b}
 .help{background:#0b2a6b;color:#fff;padding:8px 12px;border-radius:25px;font-weight:bold;font-size:13px;text-align:center}
 .box{max-width:560px;margin:auto;padding:14px 14px 95px}
 input,textarea,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:25px;font-size:16px;background:#fff}
 input[type=checkbox]{width:auto;transform:scale(1.4);margin:10px}
-button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:25px;background:#0b2a6b;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:25px;background:#0b2a6b;color:#fff;font-size:15px;font-weight:bold}
 .gold{background:linear-gradient(90deg,#d4a017,#f5c542);color:#0b2456}.green{background:#16a34a}.red{background:#dc2626}.purple{background:#7c3aed}.white{background:#fff;color:#0b2456;border:1px solid #ddd}.small{width:auto;padding:7px 14px;font-size:13px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
 .cat{padding:16px 4px;color:#0b2456;border-radius:16px;background:#fff0c2}
-.card{background:#fff;border:1px solid #eee;padding:15px;border-radius:16px;margin:10px 0;box-shadow:0 2px 8px #0001;white-space:pre-wrap}
+.card{background:#fff;border:1px solid #eee;padding:15px;border-radius:16px;margin:10px 0;white-space:pre-wrap}
 .live{background:linear-gradient(90deg,#071d4d,#123a8a);color:#fff;border-radius:18px;padding:20px;margin:14px 0}
 .slide{background:linear-gradient(90deg,#d4a017,#f5c542);border-radius:18px;padding:22px;margin:12px 0;text-align:center}
 .page{display:none}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;z-index:5}
@@ -28,22 +28,18 @@ nav button{background:#fff;color:#555;border-radius:0;margin:0;padding:10px 1px;
 a{text-decoration:none}
 #pdfView{display:none;position:fixed;inset:0;background:#111;z-index:99}
 #pdfView iframe{width:100%;height:calc(100% - 58px);border:0;background:#fff}
-#pdfTitle{color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#pdfTitle{color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
 #pdfTitle button{width:auto;margin:0;padding:8px 14px}
 .float{position:fixed;right:10px;bottom:78px;z-index:9;display:grid;gap:8px}
 .float button{width:52px;height:52px;border-radius:50%;margin:0}
 </style></head><body>
-
 <div id="pdfView"><div id="pdfTitle"><b id="pdfName">PDF</b><span><a id="pdfDown" download="KSD-Notes.pdf"><button class="green">⬇️ Download</button></a>
 <button class="red" onclick="closePdf()">✕ Band</button></span></div><iframe id="pdfFrame"></iframe></div>
-
 <div class="top"><div style="display:flex;align-items:center;gap:8px">
 <img src="logo.jpg" onerror="this.style.display='none'" style="width:58px;height:58px;border-radius:50%;object-fit:cover">
 <div class="logo">KSD ACADEMY<br><small>Padhai • Discipline • Success</small></div></div>
 <a href="tel:9660027382"><div class="help">📞 Helpline<br>9660027382</div></a></div>
-
-<div id="auth" class="box"><div style="text-align:center"><img src="logo.jpg" onerror="this.style.display='none'" style="width:150px;height:150px;border-radius:50%;object-fit:cover"></div>
-<h2>👋 KSD Academy me Swagat hai</h2>
+<div id="auth" class="box"><h2>👋 KSD Academy me Swagat hai</h2>
 <p><b>Student: Naam aur Mobile dalo, app khul jayega</b></p>
 <input id="name" placeholder="👤 Apna Naam"><input id="mobile" type="tel" placeholder="📱 Mobile Number">
 <button class="gold" onclick="studentLogin()">🚀 App Kholo</button>
@@ -52,10 +48,9 @@ a{text-decoration:none}
 <button onclick="adminLogin()">👑 Admin Login</button>
 <div class="grid2">
 <button class="red" onclick="window.open('https://www.youtube.com/@KSDACADEMY')">▶️ YouTube @KSDACADEMY</button>
-<button onclick="window.open('https://t.me/KSDACADEMY')">✈️ Telegram KSDACADEMY</button>
+<button onclick="window.open('https://t.me/KSDACADEMY')">✈️ Telegram</button>
 <button class="green" onclick="window.open('https://wa.me/919660027382')">💬 WhatsApp 9660027382</button>
 <button class="gold" onclick="location.href='tel:9660027382'">📞 Call Karo</button></div></div>
-
 <div id="app" style="display:none">
 <section id="home" class="page"><div class="box">
 <input id="search" placeholder="🔍 Search courses, tests, notes..." oninput="render()">
@@ -66,113 +61,75 @@ a{text-decoration:none}
 <div class="grid2">
 <button class="red" onclick="window.open('https://www.youtube.com/@KSDACADEMY')">▶️ YouTube Class</button>
 <button onclick="window.open('https://t.me/KSDACADEMY')">✈️ Telegram Join</button>
-<button class="green" onclick="window.open('https://wa.me/919660027382?text=Namaste sir, batch join karna hai')">💬 WhatsApp Batch</button>
+<button class="green" onclick="window.open('https://wa.me/919660027382')">💬 WhatsApp Batch</button>
 <button class="gold" onclick="location.href='tel:9660027382'">📞 Helpline 9660027382</button></div>
 <h3>📚 Courses</h3><div id="courseCards"></div>
 <h3>❓ PrashnKosh</h3>
 <div class="grid2"><div class="card"><b id="totalQ"></b><br>Chapter-wise Practice<button class="gold" onclick="showPage('kosh')">Start Practice</button></div>
-<div class="card" style="background:#0b2a6b;color:#fff"><b>🎯 Daily 3 Questions</b><br>Roz 3 sawal, streak banao<button class="gold" onclick="daily3()">Start Now</button></div></div>
+<div class="card" style="background:#0b2a6b;color:#fff"><b>🎯 Daily 3 Questions</b><button class="gold" onclick="daily3()">Start Now</button></div></div>
 <h3>📕 PDF Notes</h3><div id="pdfCards"></div>
-<h3>🏛️ Official Books / Content</h3><div class="grid2">
-<button class="white" onclick="window.open('https://ncert.nic.in/textbook.php')">📘 NCERT Books</button>
+<h3>🏛️ Official Books</h3><div class="grid2">
+<button class="white" onclick="window.open('https://ncert.nic.in/textbook.php')">📘 NCERT</button>
 <button class="white" onclick="window.open('https://epathshala.nic.in')">📗 e-Pathshala</button>
 <button class="white" onclick="window.open('https://rajeduboard.rajasthan.gov.in')">📙 RBSE</button>
 <button class="white" onclick="window.open('https://vmou.ac.in')">🎓 VMOU</button>
 <button class="white" onclick="window.open('https://www.ignou.ac.in')">🎓 IGNOU</button>
 <button class="white" onclick="window.open('https://swayam.gov.in')">💻 SWAYAM</button></div>
-<h3>📋 Test Series</h3><div id="testCards"></div>
-
-<div id="adminBox" style="display:none"><h2>👑 Admin Panel</h2><p id="myPerm"></p>
+<h3>📋 Test Series</h3><div id="testCards"></div><div id="adminBox" style="display:none"><h2>👑 Admin Panel</h2><p id="myPerm"></p>
 <div class="card" id="permAdmins"><b>👑 Naya Admin / Teacher Jodo</b>
 <input id="newAdminName" placeholder="Teacher ka naam">
-<input id="newAdminEmail" placeholder="Teacher email, jaise teacher@ksd.com">
+<input id="newAdminEmail" placeholder="Teacher email">
 <input id="newAdminPass" placeholder="Teacher password">
-<label><input type="checkbox" id="pContent"> Batch / Course / Test / Slide jode</label><br>
-<label><input type="checkbox" id="pNotes"> PDF Notes / Live jode</label><br>
+<label><input type="checkbox" id="pContent"> Batch/Course/Test/Slide</label><br>
+<label><input type="checkbox" id="pNotes"> PDF Notes/Live</label><br>
 <label><input type="checkbox" id="pQs"> Sawal jode</label><br>
-<label><input type="checkbox" id="pDelete"> Content hataye (Delete)</label>
+<label><input type="checkbox" id="pDelete"> Delete kare</label>
 <button class="purple" onclick="addAdmin()">👑 Admin Jod Do</button><div id="adminUsers"></div></div>
-
-<div class="card" id="permContent"><b>➕ Batch / Subject / Course / Test / Slide Jodo</b>
-<select id="addType"><option value="batches">🎓 Batch</option><option value="subjects">📚 Subject</option><option value="courses">🏫 Course</option><option value="tests">📋 Test Series</option><option value="slides">🖼️ Slide / Notice</option></select>
-<input id="addTitle" placeholder="Naam, jaise REET 2027 Batch">
-<input id="addDesc" placeholder="Chhoti jankari / Price, jaise ₹999">
-<input id="addLink" placeholder="Link ho to dalo (optional)">
+<div class="card" id="permContent"><b>➕ Batch/Subject/Course/Test/Slide Jodo</b>
+<select id="addType"><option value="batches">🎓 Batch</option><option value="subjects">📚 Subject</option><option value="courses">🏫 Course</option><option value="tests">📋 Test Series</option><option value="slides">🖼️ Slide</option></select>
+<input id="addTitle" placeholder="Naam"><input id="addDesc" placeholder="Jankari/Price">
+<input id="addLink" placeholder="Link (optional)">
 <button class="green" onclick="addItem()">➕ Jod Do</button></div>
-
-<div class="card" id="permNotes"><b>📕 PDF Notes / Live Class Jodo</b>
-<select id="noteSubject"></select><input id="noteTitle" placeholder="PDF / Class ka naam">
+<div class="card" id="permNotes"><b>📕 PDF Notes / Live Jodo</b>
+<select id="noteSubject"></select><input id="noteTitle" placeholder="PDF/Class ka naam">
 <input type="file" id="pdfFile" accept="application/pdf">
-<button class="red" onclick="uploadPdf()">📕 PDF Jodo - App Me Khulegi</button>
-<input id="pdfLink" placeholder="Ya PDF ka link dalo">
+<button class="red" onclick="uploadPdf()">📕 PDF Jodo</button>
+<input id="pdfLink" placeholder="Ya PDF link">
 <button class="gold" onclick="savePdfLink()">🔗 PDF Link Jodo</button>
-<input id="videoLink" placeholder="YouTube / Live link">
-<button class="green" onclick="saveVideo()">▶️ Live / Video Jodo</button></div>
-
+<input id="videoLink" placeholder="YouTube/Live link">
+<button class="green" onclick="saveVideo()">▶️ Live/Video Jodo</button></div>
 <div class="card" id="permQs"><b>🤖 Sawal Jodo PDF/Word/Paste</b>
-<select id="subject"></select><input id="chapter" placeholder="Chapter / Topic"><select id="exam"></select>
+<select id="subject"></select><input id="chapter" placeholder="Chapter"><select id="exam"></select>
 <input type="file" id="file" accept=".pdf,.docx,.txt,.json">
 <button class="purple" onclick="uploadFile()">📤 File Se Sawal Jodo</button>
 <textarea id="paste" rows="5" placeholder="1. Sawal? A) .. B) .. C) .. D) .. Answer: B"></textarea>
-<button class="purple" onclick="saveQs(parseText($('paste').value));$('paste').value=''">🤖 Paste Se Sawal Jodo</button></div>
-
+<button class="purple" onclick="saveQs(parseText($('paste').value));$('paste').value=''">🤖 Paste Se Jodo</button></div>
 <div class="card" id="permDelete"><b>🗑️ Content Hatao</b><div id="adminList"></div></div>
 <div class="card"><b>💾 Backup</b><button class="gold" onclick="backup()">⬇️ Download</button>
 <input type="file" id="backupFile" accept=".json"><button class="gold" onclick="restore()">⬆️ Backup Jodo</button></div>
 </div>
 <div class="card" style="text-align:center"><b>KSD ACADEMY</b><br>📞 9660027382<br>▶️ @KSDACADEMY<br>✈️ t.me/KSDACADEMY</div>
 </div></section>
-
 <section id="live" class="page"><div class="box"><h1>🔴 Live Class</h1>
-<div class="live"><span class="tag">🔴 LIVE</span><h2>KSD Live Class</h2><p>Notes • DPP • Doubt</p>
+<div class="live"><span class="tag">🔴 LIVE</span><h2>KSD Live Class</h2>
 <button class="gold" onclick="window.open('https://www.youtube.com/@KSDACADEMY')">▶️ Join Live</button></div>
-<div class="grid3"><button class="white" onclick="showPage('live')">📝<br>DPP</button>
-<button class="white" onclick="showPage('live')">📕<br>PDF Notes</button>
+<div class="grid3"><button class="white">📝<br>DPP</button><button class="white">📕<br>PDF Notes</button>
 <button class="white" onclick="window.open('https://wa.me/919660027382')">❓<br>Doubt</button></div>
-<h3>📅 Upcoming Classes</h3><div class="card"><b>Kal ki Live Class</b><br>REET / RPSC<button class="gold" onclick="alert('Reminder set ho gaya 🔔')">🔔 Remind Me</button></div>
-<h3>🎥 Recorded Classes / Notes</h3><div id="liveList"></div>
-<button class="red" onclick="window.open('https://www.youtube.com/@KSDACADEMY')">▶️ YouTube Recorded</button>
-<button onclick="window.open('https://t.me/KSDACADEMY')">✈️ Telegram Notes</button>
+<h3>📅 Upcoming Classes</h3><div class="card"><b>Kal ki Live Class</b><button class="gold" onclick="alert('Reminder set 🔔')">🔔 Remind Me</button></div>
+<h3>🎥 Recorded / Notes</h3><div id="liveList"></div>
+<button class="red" onclick="window.open('https://www.youtube.com/@KSDACADEMY')">▶️ YouTube</button>
+<button onclick="window.open('https://t.me/KSDACADEMY')">✈️ Telegram</button>
 <button class="green" onclick="window.open('https://wa.me/919660027382')">❓ WhatsApp Doubt</button></div></section>
-
 <section id="test" class="page"><div class="box"><h1>📋 Test Series</h1>
 <div class="card" id="lastResult"></div><div id="testList"></div><div id="quiz"></div></div></section>
-
 <section id="kosh" class="page"><div class="box"><h1>❓ PrashnKosh</h1>
-<div class="grid3"><button class="gold">📚 Subject</button><button class="white" onclick="startExam('PYQ')">📄 PYQ</button>
-<button class="white" onclick="galtiCopy()">📕 Galti Copy</button></div>
-<div id="subjectList"></div><div id="koshQuiz"></div></div></section>
-
-<section id="profile" class="page"><div class="box"><h1>My Profile</h1>
-<div style="text-align:center"><img src="logo.jpg" onerror="this.style.display='none'" style="width:100px;height:100px;border-radius:50%;object-fit:cover"></div>
-<div id="profileBox"></div><div class="card"><div class="grid3" id="profileStats"></div></div>
-<button class="white" onclick="editProfile()">✏️ Edit Profile</button>
-<button class="white" onclick="showPage('live')">📚 My Library / PDF Notes</button>
-<button class="white" onclick="showPage('home')">🎓 My Courses</button>
-<button class="white" onclick="galtiCopy()">📕 Galti Copy</button>
-<button class="white" onclick="bookmarkCopy()">🔖 Bookmark Sawal</button>
-<button class="white" onclick="showPage('live')">⬇️ Downloads</button>
-<button class="white" onclick="alert('Mobile OTP Firebase ke baad chalega')">📱 Mobile OTP Login</button>
-<button class="red" onclick="window.open('https://www.youtube.com/@KSDACADEMY')">▶️ YouTube @KSDACADEMY</button>
-<button onclick="window.open('https://t.me/KSDACADEMY')">✈️ Telegram</button>
-<button class="green" onclick="window.open('https://wa.me/919660027382')">💬 WhatsApp 9660027382</button>
-<button class="gold" onclick="location.href='tel:9660027382'">📞 Helpline</button>
-<button class="red" onclick="logout()">Logout</button></div></section>
-
-<nav><button onclick="showPage('home')">🏠<br>Home</button><button onclick="showPage('live')">🎥<br>Live</button><button onclick="showPage('test')">📋<br>Test</button><button onclick="showPage('kosh')">❓<br>PrashnKosh</button><button onclick="showPage('profile')">👤<br>Profile</button></nav>
-<div class="float">
-<button class="red" onclick="window.open('https://www.youtube.com/@KSDACADEMY')">▶️</button>
-<button onclick="window.open('https://t.me/KSDACADEMY')">✈️</button>
-<button class="green" onclick="window.open('https://wa.me/919660027382')">💬</button>
-<button class="gold" onclick="location.href='tel:9660027382'">📞</button></div>
-</div>
-
-<script>
+<div class="grid3"><button class="gold">📚 Subject</<script>
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 let DEF={
 batches:["REET","RPSC 1st Grade","RPSC 2nd Grade","RPSC 3rd Grade","UPSC","RAS","Patwar","Police","SSC","CTET","NET JRF","All One Day Exam","PYQ"].map(t=>({t:t,d:""})),
 subjects:["Bal Vikas","Hindi Bhasha","English Language","Rajasthan GK","Indian Polity","Current Affairs","History","Geography","Economy","Science","Environment","NCERT","Maths","Education","Research"].map(t=>({t:t,d:""})),
-courses:[{t:"REET Complete Batch",d:"Live + Notes + Test"}],tests:[{t:"REET Full Test",d:"150 Questions • 2.5 Hours"},{t:"RPSC Test Series",d:"Chapter-wise"}],
+courses:[{t:"REET Complete Batch",d:"Live + Notes + Test"}],
+tests:[{t:"REET Full Test",d:"150 Questions"},{t:"RPSC Test Series",d:"Chapter-wise"}],
 slides:[{t:"🎓 KSD Academy Admission Open",d:"Helpline 9660027382"}],
 notes:[{t:"KSD Academy Live Class",s:"Rajasthan GK",v:"https://www.youtube.com/@KSDACADEMY",pdf:""}],admins:[],
 qs:[{q:"पियाजे के अनुसार वस्तु स्थायित्व किस अवस्था की विशेषता है?",o:["संवेदी-पेशीय","पूर्व-संक्रियात्मक","मूर्त संक्रियात्मक","अमूर्त संक्रियात्मक"],a:0,s:"Bal Vikas",ex:"REET",e:"वस्तु स्थायित्व संवेदी-पेशीय अवस्था में विकसित होता है।"}]};
@@ -184,44 +141,52 @@ function arr(k){return JSON.parse(localStorage.getItem("ksd_"+k)||"[]")}
 function can(p){return user&&user.admin&&(user.super||(user.perm&&user.perm[p]))}
 function openPdf(i){let x=get("notes")[i];$("pdfName").innerText=x.t;$("pdfFrame").src=x.pdf;$("pdfDown").href=x.pdf;$("pdfView").style.display="block"}
 function closePdf(){$("pdfView").style.display="none";$("pdfFrame").src=""}
-function studentLogin(){let nm=$("name").value.trim(),mo=$("mobile").value.trim();if(!nm)return alert("Naam dalo");if(mo.length<10)return alert("Sahi mobile number dalo");user={name:nm,email:mo,admin:false};enter()}
+function studentLogin(){let nm=$("name").value.trim(),mo=$("mobile").value.trim();if(!nm)return alert("Naam dalo");if(mo.length<10)return alert("Sahi mobile dalo");user={name:nm,email:mo,admin:false};enter()}
 function adminLogin(){let em=$("email").value.trim().toLowerCase(),pa=$("pass").value;
 if(em=="admin@ksd.com"&&pa=="admin123"){user={name:"Super Admin",email:em,admin:true,super:true};return enter()}
 let a=get("admins").find(x=>x.email==em&&x.pass==pa);
 if(a){user={name:a.name,email:em,admin:true,super:false,perm:a.perm};enter()}else alert("Admin galat hai")}
-function addAdmin(){if(!user.super)return alert("Sirf Super Admin jod sakta hai");
-let em=$("newAdminEmail").value.trim().toLowerCase();if(!$("newAdminName").value||!em||!$("newAdminPass").value)return alert("Naam, email, password bharo");
-let a=get("admins");if(a.find(x=>x.email==em))return alert("Ye email pehle se hai");
+function addAdmin(){let em=$("newAdminEmail").value.trim().toLowerCase();
+if(!$("newAdminName").value||!em||!$("newAdminPass").value)return alert("Sab bharo");
+let a=get("admins");if(a.find(x=>x.email==em))return alert("Email pehle se hai");
 a.push({name:$("newAdminName").value,email:em,pass:$("newAdminPass").value,perm:{content:$("pContent").checked,notes:$("pNotes").checked,qs:$("pQs").checked,del:$("pDelete").checked}});
 set("admins",a);render();alert("Admin jud gaya ✓")}
 function delAdmin(i){if(!confirm("Admin hata du?"))return;let a=get("admins");a.splice(i,1);set("admins",a);render()}
 function editProfile(){let n=prompt("Naya naam",user.name);if(n){user.name=n;enter()}}
-function enter(){set("user",user);$("auth").style.display="none";$("app").style.display="block";$("welcome").innerHTML="Namaste, "+user.name+" 👋";
+function enter(){set("user",user);$("auth").style.display="none";$("app").style.display="block";
+$("welcome").innerHTML="Namaste, "+user.name+" 👋";
 $("adminBox").style.display=user.admin?"block":"none";
-if(user.admin){$("myPerm").innerHTML=user.super?"👑 <b>Super Admin: sab permission</b>":"Permission: "+Object.keys(user.perm||{}).filter(k=>user.perm[k]).join(", ");
-$("permAdmins").style.display=user.super?"block":"none";$("permContent").style.display=can("content")?"block":"none";
-$("permNotes").style.display=can("notes")?"block":"none";$("permQs").style.display=can("qs")?"block":"none";
+if(user.admin){$("myPerm").innerHTML=user.super?"👑 <b>Super Admin: sab permission</b>":"Permission mili hai";
+$("permAdmins").style.display=user.super?"block":"none";
+$("permContent").style.display=can("content")?"block":"none";
+$("permNotes").style.display=can("notes")?"block":"none";
+$("permQs").style.display=can("qs")?"block":"none";
 $("permDelete").style.display=can("del")?"block":"none"}
-$("profileBox").innerHTML="<div class='card' style='text-align:center'><b>"+user.name+"</b><br>"+user.email+"<br><span class='tag'>KSD Student</span></div>";render();showPage("home")}
-function noteCard(x,i){return "<div class='card'><span class='tag'>"+(x.s||"")+"</span><br><b>"+x.t+"</b>"+(x.pdf?"<button class='red' onclick='openPdf("+i+")'>📕 PDF App Me Kholo</button>":"")+(x.v?"<button class='gold' onclick=\"window.open('"+x.v+"')\">▶️ Video / Live Dekho</button>":"")+"</div>"}
+$("profileBox").innerHTML="<div class='card' style='text-align:center'><b>"+user.name+"</b><br>"+user.email+"</div>";
+render();showPage("home")}
+function noteCard(x,i){return "<div class='card'><span class='tag'>"+(x.s||"")+"</span><br><b>"+x.t+"</b>"+(x.pdf?"<button class='red' onclick='openPdf("+i+")'>📕 PDF App Me Kholo</button>":"")+(x.v?"<button class='gold' onclick=\"window.open('"+x.v+"')\">▶️ Video Dekho</button>":"")+"</div>"}
 function itemCard(x,btn){return "<div class='card'><b>"+x.t+"</b><br>"+(x.d||"")+(x.link?"<button class='gold' onclick=\"window.open('"+x.link+"')\">Kholo</button>":btn||"")+"</div>"}
 function match(x){let s=($("search")?$("search").value:"").toLowerCase();return !s||x.t.toLowerCase().includes(s)}
 function render(){let B=get("batches"),S=get("subjects"),Q=get("qs"),N=get("notes"),R=arr("rank");
 $("totalQ").innerText=Q.length+"+ Questions";
 $("slides").innerHTML=get("slides").map(x=>"<div class='slide'><h3>"+x.t+"</h3>"+(x.d||"")+"</div>").join("");
-$("cats").innerHTML=B.filter(match).map(x=>"<button class='cat' onclick=\"startExam('"+x.t+"')\">🎓<br><b>"+x.t+"</b><br><small>"+(x.d||"")+"</small></button>").join("");
-$("courseCards").innerHTML=get("courses").filter(match).map(x=>itemCard(x,"<button class='green' onclick=\"window.open('https://wa.me/919660027382?text=Batch join karna hai: "+x.t+"')\">💬 WhatsApp Se Join</button>")).join("");
+$("cats").innerHTML=B.filter(match).map(x=>"<button class='cat' onclick=\"startExam('"+x.t+"')\">🎓<br><b>"+x.t+"</b></button>").join("");
+$("courseCards").innerHTML=get("courses").filter(match).map(x=>itemCard(x,"<button class='green' onclick=\"window.open('https://wa.me/919660027382')\">💬 WhatsApp Se Join</button>")).join("");
 let tests=get("tests").map(x=>itemCard(x,"<button class='gold' onclick='daily3()'>▶️ Start Test</button>")).join("");
 $("testCards").innerHTML=tests;$("testList").innerHTML=tests;
-$("lastResult").innerHTML=R.length?"🏆 <b>Last Result:</b> "+R[R.length-1].score+"/"+R[R.length-1].total+" &nbsp; Rank: <b>#"+Math.max(1,100-R[R.length-1].score)+"</b>":"🏆 Abhi test nahi diya";
-$("pdfCards").innerHTML=N.map((x,i)=>match(x)?noteCard(x,i):"").join("");$("liveList").innerHTML=N.map(noteCard).join("");
-$("subjectList").innerHTML=S.map(x=>{let n=Q.filter(q=>q.s==x.t).length,p=Math.min(100,n*10);return "<div class='card'><b>"+x.t+"</b> &nbsp; "+n+" Questions<div class='bar'><i style='width:"+p+"%'></i></div>"+p+"% Complete<button onclick=\"startSubject('"+x.t+"')\">Start ›</button></div>"}).join("");
-let so=S.map(x=>"<option>"+x.t+"</option>").join("");$("subject").innerHTML=so;$("noteSubject").innerHTML=so;
+$("lastResult").innerHTML=R.length?"🏆 <b>Last Result:</b> "+R[R.length-1].score+"/"+R[R.length-1].total:"🏆 Abhi test nahi diya";
+$("pdfCards").innerHTML=N.map((x,i)=>match(x)?noteCard(x,i):"").join("");
+$("liveList").innerHTML=N.map(noteCard).join("");
+$("subjectList").innerHTML=S.map(x=>{let n=Q.filter(q=>q.s==x.t).length,p=Math.min(100,n*10);
+return "<div class='card'><b>"+x.t+"</b> "+n+" Questions<div class='bar'><i style='width:"+p+"%'></i></div>"+p+"%<button onclick=\"startSubject('"+x.t+"')\">Start ›</button></div>"}).join("");
+let so=S.map(x=>"<option>"+x.t+"</option>").join("");
+$("subject").innerHTML=so;$("noteSubject").innerHTML=so;
 $("exam").innerHTML=B.map(x=>"<option>"+x.t+"</option>").join("");
-$("profileStats").innerHTML="<div>🔥<br><b>"+Math.min(30,R.length+1)+"</b><br>Day Streak</div><div>📋<br><b>"+R.length+"</b><br>Tests</div><div>🏆<br><b>"+(R.length?"#"+Math.max(1,100-R[innerHTML="<div>🔥<br><b>"+Math.min(30,R.length+1)+"</b><br>Day Streak</div><div>📋<br><b>"+R.length+"</b><br>Tests</div><div>🏆<br><b>"+(R.length?"#"+Math.max(1,100-R[R.length-1].score):"-")+"</b><br>Rank</div>";
-if(user&&user.super)$("adminUsers").innerHTML=get("admins").map((x,i)=>"<p>👤 <b>"+x.name+"</b> ("+x.email+") <button class='red small' onclick='delAdmin("+i+")'>🗑️ Hatao</button></p>").join("")||"<p>Abhi koi dusra admin nahi</p>";
-if(can("del")){let h="";["batches","subjects","courses","tests","slides","notes"].forEach(k=>{get(k).forEach((x,i)=>h+="<p>"+k+": <b>"+x.t+"</b> <button class='red small' onclick=\"delItem('"+k+"',"+i+")\">🗑️ Hatao</button></p>")});$("adminList").innerHTML=h}}
-function addItem(){let k=$("addType").value,t=$("addTitle").value.trim();if(!t)return alert("Naam dalo");let a=get(k);a.push({t:t,d:$("addDesc").value,link:$("addLink").value});set(k,a);$("addTitle").value="";render();alert("Jud gaya ✓")}
+$("profileStats").innerHTML="<div>🔥<br><b>"+Math.min(30,R.length+1)+"</b><br>Streak</div><div>📋<br><b>"+R.length+"</b><br>Tests</div><div>🏆<br><b>"+(R.length?"#"+Math.max(1,100-R[R.length-1].score):"-")+"</b><br>Rank</div>";
+if(user&&user.super)$("adminUsers").innerHTML=get("admins").map((x,i)=>"<p>👤 <b>"+x.name+"</b> ("+x.email+") <button class='red small' onclick='delAdmin("+i+")'>🗑️ Hatao</button></p>").join("");
+if(can("del")){let h="";["batches","subjects","courses","tests","slides","notes"].forEach(k=>{
+get(k).forEach((x,i)=>h+="<p>"+k+": <b>"+x.t+"</b> <button class='red small' onclick=\"delItem('"+k+"',"+i+")\">🗑️ Hatao</button></p>")});
+$("adminList").innerHTML=h}}function addItem(){let k=$("addType").value,t=$("addTitle").value.trim();if(!t)return alert("Naam dalo");let a=get(k);a.push({t:t,d:$("addDesc").value,link:$("addLink").value});set(k,a);$("addTitle").value="";render();alert("Jud gaya ✓")}
 function delItem(k,i){if(!confirm("Pakka hata du?"))return;let a=get(k);a.splice(i,1);set(k,a);render()}
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.style.display="none");$(id).style.display="block";render();window.scrollTo(0,0)}
 function logout(){localStorage.removeItem("ksd_user");location.reload()}
@@ -230,32 +195,23 @@ function startExam(e){qs=get("qs").filter(x=>x.ex==e);if(!qs.length){alert(e+" k
 function daily3(){qs=[...get("qs")].sort(()=>Math.random()-.5).slice(0,3);showPage("test");begin("quiz")}
 function galtiCopy(){qs=arr("galti");showPage("kosh");begin("koshQuiz")}
 function bookmarkCopy(){qs=arr("book");showPage("kosh");begin("koshQuiz")}
-function bookmark(){let b=arr("book");if(!b.find(y=>y.q==qs[cur].q))b.push(qs[cur]);localStorage.setItem("ksd_book",JSON.stringify(b));alert("Bookmark ho gaya 🔖")}
+function bookmark(){let b=arr("book");if(!b.find(y=>y.q==qs[cur].q))b.push(qs[cur]);localStorage.setItem("ksd_book",JSON.stringify(b));alert("Bookmark 🔖")}
 function begin(box){if(!qs.length)return alert("Sawal nahi hain");quizBox=box;cur=0;score=0;showQ()}
 function showQ(){clearInterval(timer);answered=false;if(cur>=qs.length)return finish();let x=qs[cur];timeLeft=45;
-let h="<div class='card'><b>Question "+(cur+1)+"/"+qs.length+"</b> &nbsp; ⏱️ <b id='time'>00:45</b><div class='bar'><i style='width:"+((cur+1)/qs.length*100)+"%'></i></div><h3>"+x.q+"</h3>";
+let h="<div class='card'><b>Question "+(cur+1)+"/"+qs.length+"</b> ⏱️ <b id='time'>00:45</b><h3>"+x.q+"</h3>";
 x.o.forEach((o,i)=>h+="<button class='opt' id='opt"+i+"' onclick='ans("+i+")'><b>"+["A","B","C","D"][i]+"</b> &nbsp; "+o+"</button>");
-$(quizBox).innerHTML=h+"<div id='exp'></div></div>";timer=setInterval(()=>{timeLeft--;if($("time"))$("time").innerText="00:"+String(timeLeft).padStart(2,"0");if(timeLeft<=0)ans(-1)},1000)}
-function ans(i){if(answered)return;answered=true;clearInterval(timer);let x=qs[cur];if(i==x.a)score++;else{let g=arr("galti");if(!g.find(y=>y.q==x.q))g.push(x);localStorage.setItem("ksd_galti",JSON.stringify(g))}
+$(quizBox).innerHTML=h+"<div id='exp'></div></div>";
+timer=setInterval(()=>{timeLeft--;if($("time"))$("time").innerText="00:"+String(timeLeft).padStart(2,"0");if(timeLeft<=0)ans(-1)},1000)}
+function ans(i){if(answered)return;answered=true;clearInterval(timer);let x=qs[cur];
+if(i==x.a)score++;else{let g=arr("galti");if(!g.find(y=>y.q==x.q))g.push(x);localStorage.setItem("ksd_galti",JSON.stringify(g))}
 $("opt"+x.a).classList.add("right");if(i>=0&&i!=x.a)$("opt"+i).classList.add("wrong");
-$("exp").innerHTML="<div class='card'>💡 <b>व्याख्या:</b> "+(x.e||"")+"<br>📕 Galti Copy me save ho gaya</div><button class='white' onclick='bookmark()'>🔖 Bookmark</button><button class='green' onclick=\"window.open('https://wa.me/919660027382?text=Doubt: "+encodeURIComponent(x.q)+"')\">❓ WhatsApp Doubt</button><button onclick='cur++;showQ()'>Next Question ➡️</button>"}
-function finish(){$(quizBox).innerHTML="<div class='card'><h3>🎉 Test Khatam</h3>Score <b>"+score+"/"+qs.length+"</b><br>🏆 Rank #"+Math.max(1,100-score)+"</div>";let r=arr("rank");r.push({score:score,total:qs.length});localStorage.setItem("ksd_rank",JSON.stringify(r));render()}
+$("exp").innerHTML="<div class='card'>💡 <b>व्याख्या:</b> "+(x.e||"")+"</div><button class='white' onclick='bookmark()'>🔖 Bookmark</button><button class='green' onclick=\"window.open('https://wa.me/919660027382')\">❓ Doubt</button><button onclick='cur++;showQ()'>Next ➡️</button>"}
+function finish(){$(quizBox).innerHTML="<div class='card'><h3>🎉 Test Khatam</h3>Score <b>"+score+"/"+qs.length+"</b></div>";
+let r=arr("rank");r.push({score:score,total:qs.length});localStorage.setItem("ksd_rank",JSON.stringify(r));render()}
 function parseText(t){let out=[];for(let b of t.replace(/\r/g,"\n").split(/\n(?=\s*(?:Q\.?\s*)?\d+[\.\)]\s)/g)){
 let ans=b.match(/(?:Answer|Ans|उत्तर)\s*[:\-]?\s*\(?([A-Da-d1-4])/),exp=b.match(/(?:Explanation|व्याख्या)\s*[:\-]\s*([\s\S]*)/),p=b.split(/\n?\s*\(?A[\)\.\:]\s*/);if(p.length<2)continue;
 let q=p[0].replace(/^\s*(?:Q\.?\s*)?\d+[\.\)]\s*/,"").trim(),m=("A) "+p.slice(1).join(" ")).match(/A[\)\.\:]\s*([\s\S]*?)\s*B[\)\.\:]\s*([\s\S]*?)\s*C[\)\.\:]\s*([\s\S]*?)\s*D[\)\.\:]\s*([\s\S]*?)(?:\n\s*(?:Answer|Ans|उत्तर|Explanation|व्याख्या)|$)/);if(!m)continue;
-let o=[m[1],m[2],m[3],m[4]].map(x=>x.replace(/\s+/g," ").trim()),a=0;if(ans){let v=ans[1].toUpperCase();a="ABCD".includes(v)?"ABCD".indexOf(v):parseInt(v)-1}
+let o=[m[1],m[2],m[3],m[4]].map(x=>x.replace(/\s+/g," ").trim()),a=0;
+if(ans){let v=ans[1].toUpperCase();a="ABCD".includes(v)?"ABCD".indexOf(v):parseInt(v)-1}
 if(q&&o.every(x=>x))out.push({q:q,o:o,a:a,s:$("subject").value,ch:$("chapter").value,ex:$("exam").value,e:exp?exp[1].trim():""})}return out}
-function saveQs(a){if(!a.length)return alert("Sawal nahi mile");let old=get("qs"),have=new Set(old.map(x=>x.q.trim())),fresh=a.filter(x=>!have.has(x.q.trim()));
-set("qs",old.concat(fresh));render();alert(fresh.length+" naye jud gaye ✓ Kul: "+get("qs").length)}
-function addNote(n){let a=get("notes");a.push(n);try{set("notes",a)}catch(e){return alert("PDF bahut badi hai, PDF link dalo")}render();alert("Jud gaya ✓")}
-function saveVideo(){addNote({t:$("noteTitle").value||"Live Class",s:$("noteSubject").value,v:$("videoLink").value,pdf:""})}
-function savePdfLink(){if(!$("pdfLink").value)return alert("PDF link dalo");addNote({t:$("noteTitle").value||"PDF Notes",s:$("noteSubject").value,v:"",pdf:$("pdfLink").value})}
-function uploadPdf(){let f=$("pdfFile").files[0];if(!f)return alert("PDF chuno");let r=new FileReader();r.onload=()=>addNote({t:$("noteTitle").value||f.name,s:$("noteSubject").value,v:"",pdf:r.result});r.readAsDataURL(f)}
-async function readFile(f){if(f.name.endsWith(".txt")||f.name.endsWith(".json"))return await f.text();if(f.name.endsWith(".docx"))return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value;
-let pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,t="";for(let i=1;i<=pdf.numPages;i++){let c=await(await pdf.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join("\n")+"\n"}return t}
-async function uploadFile(){let f=$("file").files[0];if(!f)return alert("File chuno");try{let t=await readFile(f);saveQs(t.trim().startsWith("[")?JSON.parse(t):parseText(t))}catch(e){alert("File nahi khuli")}}
-function backup(){let d={};["batches","subjects","courses","tests","slides","notes","qs","admins"].forEach(k=>d[k]=get(k));let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="KSD-Backup.json";a.click()}
-async function restore(){let f=$("backupFile").files[0];if(!f)return alert("File chuno");let d=JSON.parse(await f.text());Object.keys(d).forEach(k=>set(k,d[k]));render();alert("Backup jud gaya ✓")}
-let saved=JSON.parse(localStorage.getItem("ksd_user")||"null");if(saved){user=saved;enter()}
-</script>
-</body></html>
+function saveQs(a){if(!a.length)return alert("Sawal nahi mile");let old=get("qs"),have=new Set(old.map(x=>x.q.trim())),fresh=a
